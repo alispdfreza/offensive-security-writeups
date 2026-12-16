@@ -14,7 +14,7 @@ Username: wiener
 Password: peter
 ```
 
-![1](./images/my-account.png)
+![1](./images/01-my-account.png)
 
 ## 2. Attempt to Access the Admin Panel
 
@@ -26,7 +26,7 @@ Admin interface only available if logged in as an administrator.
 
 This indicates that administrator privileges are required to access the admin panel.
 
-![2](./images/admin.png)
+![2](./images/02-admin.png)
 
 ## 3. Obtain Two JWT Tokens
 
@@ -35,7 +35,7 @@ Log out of the application and log in again to generate a second JWT.
 - Capture both JWTs from the `session` cookie.
 - Save both tokens for the public key derivation process.
 
-![3](./images/second-token.png)
+![3](./images/03-second-token.png)
 
 ## 4. Derive the Public Key
 
@@ -51,7 +51,7 @@ The tool analyzes both JWTs and attempts to derive candidate public keys. Its ou
 - Base64-encoded X.509 public keys.
 - Tampered JWTs signed using the candidate keys.
 
-![4](./images/run-sig2n.png)
+![4](./images/04-run-sig2n.png)
 
 ## 5. Identify the Valid Candidate
 
@@ -66,7 +66,7 @@ Interpret the results as follows:
 - `200 OK`: The JWT was accepted. The candidate key is valid.
 - `302 Redirect to /login`: The JWT was rejected. Test the next candidate.
 
-![5](./images/find-valid-jwt.png)
+![5](./images/05-find-valid-jwt.png)
 
 ## 6. Create a Symmetric Key
 
@@ -78,7 +78,7 @@ In **JWT Editor → Keys**:
 - Replace the `k` parameter with the Base64-encoded public key.
 - Save the key.
 
-![6](./images/symmetric-key.png)
+![6](./images/06-symmetric-key.png)
 
 ## 7. Modify and Sign the JWT
 
@@ -90,7 +90,7 @@ Open **Burp Repeater → JSON Web Token**:
 - Choose the newly created symmetric key.
 - Select **Don't modify header**.
 
-![7](./images/sign-token.png)
+![7](./images/07-sign-token.png)
 
 ## 8. Verify Administrator Access
 
@@ -98,7 +98,7 @@ Send the modified request using **Repeater**.
 
 **Result:** The server accepts the modified JWT, granting administrator privileges and allowing access to the `/admin` interface.
 
-![8](./images/locate-user.png)
+![8](./images/08-locate-user.png)
 
 ## 9. Delete the Target User
 
@@ -110,7 +110,7 @@ Update the request path to:
 
 Send the request to execute the deletion.
 
-![9](./images/user-deleted.png)
+![9](./images/09-user-deleted.png)
 
 ---
 

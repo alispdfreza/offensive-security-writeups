@@ -13,7 +13,7 @@ Lorem ipsum dolor sit amet consectetur:
 - Consectetur consequat do adipiscing pariatur exercitation.
 - Culpa id anim deserunt amet excepteur.
 
-![1](./images/example.jpeg)
+![1](./images/01-example.jpeg)
 
 ---
 

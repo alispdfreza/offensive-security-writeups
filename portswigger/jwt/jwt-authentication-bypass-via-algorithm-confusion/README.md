@@ -14,7 +14,7 @@ Username: wiener
 Password: peter
 ```
 
-![1](./images/my-account.png)
+![1](./images/01-my-account.png)
 
 ## 2. Attempt to Access the Admin Panel
 
@@ -26,13 +26,13 @@ Admin interface only available if logged in as an administrator.
 
 This indicates that administrator privileges are required to access the admin panel.
 
-![2](./images/admin.png)
+![2](./images/02-admin.png)
 
 ## 3. Capture the Admin Request
 
 Capture the request to `/admin` using Burp Suite and send it to **Repeater** for further analysis.
 
-![3](./images/capture-admin.png)
+![3](./images/03-capture-admin.png)
 
 ## 4. Retrieve the Server's Public Key
 
@@ -50,7 +50,7 @@ Example:
 {"kty":"RSA","e":"AQAB","use":"sig","kid":"892d1f79-c189-41ee-b969-7cb37546ffee","alg":"RS256","n":"qygy..."}
 ```
 
-![4](./images/jwks-json.png)
+![4](./images/04-jwks-json.png)
 
 ## 5. Generate a Signing Key
 
@@ -61,7 +61,7 @@ In **JWT Editor → Keys**:
 - Save the key.
 - Right-click the key and select **Copy Public Key as PEM**.
 
-![5](./images/rsa-key.png)
+![5](./images/05-rsa-key.png)
 
 ## 6. Encode the Public Key
 
@@ -71,7 +71,7 @@ Open the **Decoder** tab in Burp Suite:
 - Select Base64 encoding.
 - Copy the encoded result.
 
-![6](./images/encode-rsa-key.png)
+![6](./images/06-encode-rsa-key.png)
 
 ## 7. Create a Symmetric Key
 
@@ -81,7 +81,7 @@ Return to **JWT Editor → Keys**:
 - Replace the `k` parameter with the Base64-encoded PEM.
 - Save the key.
 
-![7](./images/symmetric-key.png)
+![7](./images/07-symmetric-key.png)
 
 ## 8. Modify the JWT
 
@@ -93,7 +93,7 @@ Return to **Repeater → JSON Web Token**:
 - Choose the newly created symmetric key.
 - Select **Don't modify header**.
 
-![8](./images/sign-token.png)
+![8](./images/08-sign-token.png)
 
 ## 9. Verify Administrator Access
 
@@ -101,7 +101,7 @@ Send the modified request using **Repeater**.
 
 **Result:** The authentication bypass is successful, and the request is accepted with administrator privileges. The `/admin` interface is now accessible.
 
-![9](./images/locate-user.png)
+![9](./images/09-locate-user.png)
 
 ## 10. Delete the Target User
 
@@ -113,7 +113,7 @@ Update the request path to:
 
 Send the request to execute the deletion.
 
-![10](./images/user-deleted.png)
+![10](./images/10-user-deleted.png)
 
 ---
 
