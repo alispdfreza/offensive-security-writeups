@@ -82,6 +82,6 @@ The date check now matches the campaign's validity date, the validation check is
 
 ---
 
-**Challenge Completed Successfully.**
+**Lab Completed Successfully.**
 
 The Expired Coupon challenge was completed by overriding the browser's Date object to simulate the campaign's original validity date. Because coupon expiration was validated using client-controlled date information, the expired `WMNSDY2019` coupon was accepted and the discount was applied.
